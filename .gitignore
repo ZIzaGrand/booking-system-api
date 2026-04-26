@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+TestResults/
+**/bin/
+**/obj/
+**/.vs/
+**/TestResults/
+appsettings.Development.json
+.env

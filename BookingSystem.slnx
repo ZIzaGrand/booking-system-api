@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".dockerignore" />
+    <File Path=".env" />
+    <File Path=".gitignore" />
+    <File Path="compose.yaml" />
+    <File Path="xunit.runner.json" />
+  </Folder>
+  <Project Path="BookingSystem.Api/BookingSystem.Api.csproj" Id="8acd4dc1-b8c7-40da-b6b1-d96fc0bceac0" />
+  <Project Path="BookingSystem.Application/BookingSystem.Application.csproj" Id="1f0fa0f3-236b-409b-b993-fe2646e98fdb" />
+  <Project Path="BookingSystem.Domain/BookingSystem.Domain.csproj" Id="aacccd18-1edf-4556-aafb-617bf2d7a145" />
+  <Project Path="BookingSystem.Infrastructure/BookingSystem.Infrastructure.csproj" Id="a63b32e2-e792-4f66-acf7-b3cc87c8c36e" />
+  <Project Path="IntegrationTests/IntegrationTests.csproj" Id="ce9aa46b-3886-4741-bf3f-5760c03404a2" />
+</Solution>

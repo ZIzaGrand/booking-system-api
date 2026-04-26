@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: booking-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - booking-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  booking-api:
+    build:
+      context: . 
+      dockerfile: BookingSystem.Api/Dockerfile
+    container_name: booking-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      JwtSettings__Issuer: BookingSystem
+      JwtSettings__Audience: BookingSystem.Api
+      JwtSettings__SecretKey: ${JWT_SECRET_KEY}
+      JwtSettings__ExpirationMinutes: 60
+    ports:
+      - "8080:8080"
+
+volumes:
+  booking-postgres-data:
